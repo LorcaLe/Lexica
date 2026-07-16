@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import * as controller from '../controllers/vocabularyController.js';
+const router = Router();
+router.get('/', controller.listVocabulary); 
+router.post('/', controller.createVocabulary);
+router.get('/statistics', controller.statistics); 
+router.get('/random', controller.randomVocabulary);
+router.get('/:id', controller.getVocabulary); 
+router.put('/:id', controller.updateVocabulary); 
+router.delete('/:id', controller.deleteVocabulary); 
+router.patch('/:id/favorite', controller.toggleFavorite);
+export default router;
